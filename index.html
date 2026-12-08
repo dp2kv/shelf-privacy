@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy &mdash; Shelf</title>
-<meta name="description" content="Privacy policy for Shelf, an Android file manager and local-network file transfer app. No servers, no accounts, no analytics.">
+<meta name="description" content="Privacy policy for Shelf, an Android file manager and local-network file transfer app. No servers, no accounts, no analytics. Face grouping stays on your phone; optional backup goes only to your own Google Drive.">
 <style>
   :root {
     --brand: #1B5E9B;
@@ -46,6 +46,7 @@
     padding-top: 18px;
     border-top: 1px solid var(--line);
   }
+  h3 { font-size: 1.05em; margin: 28px 0 8px; }
   .updated { color: var(--muted); font-size: .95em; margin: 0; }
   .lede {
     background: var(--panel);
@@ -100,7 +101,7 @@
 
 <header>
   <h1>Privacy Policy for Shelf</h1>
-  <p class="updated">Last updated: 28 October 2026</p>
+  <p class="updated">Last updated: 8 December 2026</p>
 </header>
 
 <p>Shelf is a file manager and local-network file transfer app for Android
@@ -109,8 +110,9 @@
 <p class="lede">The short version: <strong>Shelf has no servers, no accounts
 and no analytics.</strong> Nothing you do in this app is sent to the
 developer, because there is nowhere for it to be sent. Every piece of data
-described below stays on your device, or travels directly to another device
-you explicitly choose on your own network.</p>
+described below stays on your device, travels directly to another device you
+explicitly choose on your own network, or &mdash; only if you turn on Backup
+&mdash; goes to <strong>your own Google Drive</strong>.</p>
 
 <h2>1. Information the developer collects</h2>
 
@@ -163,6 +165,16 @@ Shelf and removed completely when you uninstall it:</p>
       <td>So vault files stay encrypted at rest</td>
       <td>App-private internal storage</td>
     </tr>
+    <tr>
+      <td><strong>People, only if you turn it on:</strong> for each face found in your photos, a <em>faceprint</em> (a list of 128 numbers describing the face), where the face is in the photo, and which person it belongs to; the names you give people; which photos have been scanned</td>
+      <td>So photos of the same person are grouped together and you can find them by name</td>
+      <td>App-private storage that Android never backs up or transfers to another phone</td>
+    </tr>
+    <tr>
+      <td><strong>Backup, only if you connect Google Drive:</strong> the Google account's name and email, the folders and settings you chose, and a record of each file uploaded (its location on your phone, size, date and Drive file ID) or that could not be uploaded</td>
+      <td>So you can see where your files are backed up, and so each backup sends only new and changed files</td>
+      <td>App-private storage; the upload record is in storage that Android never backs up</td>
+    </tr>
   </tbody>
 </table>
 
@@ -171,8 +183,10 @@ a hardware-backed area managed by the operating system. The app never stores
 your passphrase itself, only a salted hash used to check it.</p>
 
 <p>You can erase all of it at any time: clear the app's history from within
-the app, or use <strong>Settings &rarr; Apps &rarr; Shelf &rarr; Storage
-&rarr; Clear data</strong>, or uninstall the app.</p>
+the app, use <strong>Turn off People &rarr; Delete face data</strong>,
+disconnect Google Drive in <strong>Backup</strong>, use <strong>Settings
+&rarr; Apps &rarr; Shelf &rarr; Storage &rarr; Clear data</strong>, or
+uninstall the app.</p>
 
 <h2>3. Your files</h2>
 
@@ -181,9 +195,34 @@ manager does. Browsing, copying, moving, renaming, compressing, hashing,
 finding duplicates, analysing storage use and recovering deleted items all
 happen entirely on your device.</p>
 
-<p><strong>Your files are never uploaded anywhere.</strong> No file content,
-file name, or directory listing is transmitted to the developer or any third
-party.</p>
+<p><strong>Your files are never uploaded anywhere, unless you turn on
+Backup</strong> &mdash; and then only to your own Google Drive (see section
+4). No file content, file name, or directory listing is ever transmitted to
+the developer.</p>
+
+<h3>Faces (People)</h3>
+
+<p>People is off until you turn it on, and Shelf explains what it does before
+it starts. When on, Shelf looks for faces in your photos and turns each face it
+finds into a faceprint, so it can put photos of the same person together. All
+of this happens <strong>on your device</strong>: faces are found with Google's
+ML Kit face detection, which runs on the device, and compared using a face
+recognition model (SFace, from the open-source OpenCV project) that is built
+into the app.</p>
+
+<ul>
+  <li>Photos, faces and faceprints are <strong>never uploaded</strong> &mdash;
+      not to the developer, not to Google, not to anyone &mdash; and they are
+      never used for advertising.</li>
+  <li>Faceprints are stored only on this phone, in storage that Android's own
+      backup and phone-to-phone transfer never copy, and are not included in a
+      Google Drive backup.</li>
+  <li>Shelf does not try to work out who anyone is. People are only ever named
+      by you.</li>
+  <li><strong>Turn off People &rarr; Delete face data</strong> in the People tab
+      deletes every faceprint and name at once. Uninstalling Shelf does the
+      same.</li>
+</ul>
 
 <h2>4. Network use</h2>
 
@@ -215,6 +254,51 @@ does not scramble the bytes on the wire.</p>
 when you are finished. This is disclosed here deliberately so you can make an
 informed choice.</p>
 
+<h3>Backup to Google Drive</h3>
+
+<p>Backup is off until you connect a Google account in the
+<strong>Backup</strong> screen. When you do:</p>
+
+<ul>
+  <li>Google asks you to let Shelf <em>see, edit, create and delete only the
+      specific Google Drive files you use with this app</em> (the
+      <code>drive.file</code> permission). Shelf <strong>cannot see anything
+      else in your Drive</strong> &mdash; not your documents, not other photos,
+      not files from other apps.</li>
+  <li>Shelf uploads the photos, videos and folders <strong>you choose</strong>
+      into a folder called <em>Shelf Backup</em> in your Drive, directly from
+      your phone to Google over an encrypted (HTTPS) connection. Nothing passes
+      through any server of the developer's.</li>
+  <li>Shelf reads your account's name, email address and storage quota, only
+      to show you where the backup goes and how much space is left.</li>
+  <li>Information received from Google APIs is used only to provide the
+      backup, is not shared with anyone, is not used for advertising, and is
+      not read by any person. Shelf's use and transfer of information received
+      from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google
+      API Services User Data Policy</a>, including the Limited Use
+      requirements.</li>
+  <li><strong>Disconnect</strong> stops backups and deletes Shelf's upload
+      record. Files already in your Drive stay there until you delete them. To
+      withdraw Shelf's access completely, remove it under <em>Third-party apps
+      &amp; services</em> in your Google Account.</li>
+</ul>
+
+<p>Files in your Drive are held by Google under your Google account and
+<a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+
+<h3>Google Play services</h3>
+
+<p>People uses Google Play services to run its face detection and face
+recognition on your device. The first time you turn People on, Google Play
+services may download the face detection module. Google states that ML Kit
+processes images entirely on the device and does not send them, or what it
+finds in them, to Google; it does send Google metrics about how the feature
+performs and is used, which Google uses to maintain and improve it and to
+detect misuse, as described in
+<a href="https://developers.google.com/ml-kit/terms">ML Kit's terms</a> and
+<a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+
 <h2>5. Permissions, and why each is needed</h2>
 
 <table>
@@ -233,19 +317,25 @@ informed choice.</p>
     <tr>
       <td>Internet, network state, Wi-Fi state, local network access</td>
       <td>To send and receive files over your local network, and to show you
-          the correct address and connection status.</td>
+          the correct address and connection status. If you turn on Backup, to
+          upload to your Google Drive.</td>
     </tr>
     <tr>
       <td>Notifications</td>
-      <td>To show transfer progress and to tell you when sharing is switched on.</td>
+      <td>To show transfer and backup progress, and to tell you when sharing is switched on.</td>
     </tr>
     <tr>
       <td>Foreground service (data sync)</td>
-      <td>So a transfer in progress is not killed by the system when you switch apps.</td>
+      <td>So a transfer or backup in progress is not killed by the system when you switch apps.</td>
     </tr>
     <tr>
       <td>Keep awake (<code>WAKE_LOCK</code>)</td>
       <td>So the screen turning off does not interrupt a transfer that is running.</td>
+    </tr>
+    <tr>
+      <td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td>
+      <td>Only so a daily Google Drive backup you turned on is still scheduled
+          after the phone restarts. Shelf does nothing else at startup.</td>
     </tr>
     <tr>
       <td>Read/write external storage (older Android versions only)</td>
@@ -260,11 +350,15 @@ metadata, microphone, location, call logs, or messages.</p>
 <h2>6. Third parties</h2>
 
 <p>Shelf shares data with <strong>no third party</strong>, because it collects
-none.</p>
+none. The two exceptions are both yours to switch on, and both are described
+above: Backup sends the files you choose to your own Google Drive, and People
+relies on Google Play services, whose face detection sends Google usage
+metrics (never your photos).</p>
 
 <p>The app is built with open-source libraries (AndroidX, Jetpack Compose,
-OkHttp, Ktor, ZXing, Apache Commons Net). These run entirely on your device and
-none of them transmit data to their authors or to the developer.</p>
+OkHttp, Ktor, ZXing, Apache Commons Net) and the open-source SFace face
+recognition model from OpenCV. These run entirely on your device and none of
+them transmit data to their authors or to the developer.</p>
 
 <h2>7. Children</h2>
 
